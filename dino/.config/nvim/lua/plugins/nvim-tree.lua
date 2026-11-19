@@ -1,9 +1,9 @@
 -- lua/plugins/nvim-tree.lua
 -- File tree side panel; replaces netrw entirely (so :Ex is gone, and
 -- `nvim <dir>` / `:e <dir>` open nvim-tree instead).
--- Inside the tree: CR/o open, l expand folder, h parent dir, C-] root at
--- folder (h and C-] only :lcd the tree), = :cd all of nvim into folder,
--- - close tree,
+-- Inside the tree: CR/o open, l expand folder, h collapse folder (or the
+-- folder containing the cursor), C-] root at folder (only :lcd the tree),
+-- = :cd all of nvim into folder, - / Esc close tree,
 -- a add, d trash, D delete, r rename, x cut, c copy, p paste, H dotfiles,
 -- q close, g? help
 
@@ -73,6 +73,17 @@ require("nvim-tree").setup({
     map("<Esc>", function()
         api.tree.close()
     end, "Close")
+
+    map("h", function ()
+        local node = api.tree.get_node_under_cursor()
+        if not node then return end
+        if node.name == ".." then return end
+        if node.nodes and node.open then
+            api.node.open.edit()
+        else
+            api.node.navigate.parent_close()
+        end
+    end, "Collapse Folder")
   end,
 })
 
