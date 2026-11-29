@@ -42,6 +42,7 @@ vim.opt.conceallevel = 2
 -- spell check
 vim.opt.spell = false;
 vim.opt.spelllang = "en_us"
+vim.opt.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "markdown" },
   callback = function()
