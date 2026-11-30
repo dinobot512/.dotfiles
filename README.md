@@ -1,23 +1,36 @@
-# df configurations
+# DF configurations
 
-notable packages:
-bash-autocomplete
+To link configs for terminal environments:
 
-remember:
-hyprctl dispatch exit
+    $ stow tty
 
-add to medo waybar.conf for multiple monitors
-"hyprland/window": {
-    "separate-outputs": true
-},
+And for desktop environments:
 
-https://wiki.hypr.land/Useful-Utilities/App-Clients/
-https://wiki.hypr.land/Useful-Utilities/File-Managers/
+    $ stow de
 
-# DEPENDENCIES
-bash-autocomplete
-kitty
-dolphin
-rofi
-nmtui
-pulsemixer
+To preview without linking:
+
+    $ stow -nv tty de
+
+To unlink:
+
+    $ stow -D tty de
+
+To ignore a package locally, edit `*/.stow-local-ignore`:
+
+```
+# tty/.stow-local-ignore
+^/\.config/nano
+```
+
+> Note regex here: `^` means start of line and `\.` is a literal `.` character. Otherwise, a `.` in regex matches any character.
+
+# Dependencies
+
+For terminal only:
+
+    $ sudo pacman -S --needed - < pkgs/tty.txt && stow tty
+
+For terminal + desktop:
+
+    $ sudo pacman -S --needed - < <(cat pkgs/tty.txt pkgs/de.txt) && stow tty de

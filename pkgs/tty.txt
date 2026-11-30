@@ -1,0 +1,16 @@
+stow
+git
+bash-completion
+zoxide
+fzf
+neovim
+ripgrep
+fd
+tree-sitter-cli
+gcc
+unzip
+curl
+python
+tmux
+yazi
+nano
