@@ -38,18 +38,18 @@ To ignore a package locally, edit `*/.stow-local-ignore`:
 For terminal only:
 
 ```bash
-sudo pacman -S --needed - < pkgs/tty.txt && stow tty
+sudo pacman -S --needed - < .pkgs/tty.txt && stow tty
 ```
 
 For terminal + desktop:
 
 ```bash
-sudo pacman -S --needed - < <(cat pkgs/tty.txt pkgs/de.txt) && stow tty de
+sudo pacman -S --needed - < <(cat .pkgs/tty.txt .pkgs/de.txt) && stow tty de
 ```
 
 For a full install in one line:
 
 ```bash
 git clone https://github.com/dinobot512/.dotfiles.git ~/.dotfiles && cd ~/.dotfiles \
-  && sudo pacman -S --needed - < <(cat pkgs/tty.txt pkgs/de.txt) && stow tty de
+  && sudo pacman -S --needed - < <(cat .pkgs/tty.txt .pkgs/de.txt) && stow tty de
 ```
