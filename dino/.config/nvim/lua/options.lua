@@ -4,8 +4,9 @@
 -- `:h <option>` help page for option
 vim.opt.clipboard = "unnamedplus"
 -- the "osc52" provider can be read inside of ssh and kitty also.
--- If using an emulator without osc52 support remove this or make conditional
-vim.g.clipboard = "osc52"
+if vim.env.SSH_CONNECTION then
+    vim.g.clipboard = "osc52"
+end
 
 -- `'menu'` shows popup menu of candidates rather than inline cycling
 -- `'menuone'` shows that menu when there is one match

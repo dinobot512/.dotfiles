@@ -39,8 +39,9 @@ vim.pack.add({
   -- Harpoon
   { src = gh("ThePrimeagen/harpoon"), version = "harpoon2" }, -- master is the old v1 API
 
-  -- File tree
+  -- File Browser
   gh("nvim-tree/nvim-tree.lua"),
+  gh("mikavilpas/yazi.nvim"),
 
   -- Colorscheme (applied in lua/colors.lua)
   gh("bluz71/vim-moonfly-colors"),
@@ -52,4 +53,5 @@ require("plugins.blink")
 require("plugins.treesitter")
 require("plugins.telescope")
 require("plugins.nvim-tree")
+require("plugins.yazi")
 require("plugins.harpoon")
