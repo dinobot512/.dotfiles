@@ -26,7 +26,7 @@ stow -D tty de
 
 To ignore a package locally, edit `*/.stow-local-ignore`:
 
-```bash
+```gitignore
 # tty/.stow-local-ignore
 ^/\.config/nano
 ```
