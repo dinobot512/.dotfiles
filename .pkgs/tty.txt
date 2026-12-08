@@ -11,6 +11,5 @@ gcc
 unzip
 curl
 python
-tmux
 yazi
 nano

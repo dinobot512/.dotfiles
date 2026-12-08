@@ -25,9 +25,18 @@ vim.keymap.set({"n", "v"}, "J", "<C-d>" ,       { desc = 'Move half page down' }
 vim.keymap.set('n', '<Leader>bn', '<cmd>bn<cr>', { desc = 'Go to next buffer'})
 vim.keymap.set('n', '<Leader>bp', '<cmd>bp<cr>', { desc = 'Go to previous buffer'})
 
--- Quick terminal window
-vim.keymap.set('n', '<Leader>ter', vim.cmd.ter, { desc = 'Open terminal'})
-vim.keymap.set('t', '<Esc>', '<C-\\><C-n>')
+-- Terminal
+-- Enter terminal mode automatically when opening/entering a terminal buffer
+vim.api.nvim_create_autocmd({ 'TermOpen', 'BufEnter' }, {
+  pattern = 'term://*',
+  command = 'startinsert',
+})
+-- Leave a terminal with the same Alt-hjkl window navigation
+for _, k in ipairs({ 'h', 'j', 'k', 'l' }) do
+  vim.keymap.set('t', '<M-' .. k .. '>', '<C-\\><C-n><C-w>' .. k,
+    { desc = 'Move to window ' .. k .. ' from terminal' })
+end
+vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- Markdown
 vim.keymap.set('n', '<Leader>spell', '<cmd>set spell!<cr>', { desc = 'Toggle spellcheck'})
