@@ -147,5 +147,8 @@ set -o vi
 # added 2026-10-02, yazi file manager alias
 alias y='yazi'
 
+# added 2026-11-30
+alias neofetch='fastfetch'
+
 # erase stray charachters before first prompt
 printf '\r\e[K'

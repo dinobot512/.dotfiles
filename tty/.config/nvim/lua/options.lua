@@ -57,10 +57,12 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 -- comment continuation (formatoptions)
+--[[
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "*",
   callback = function()
     vim.opt_local.formatoptions:remove({ "o" }) -- after o/O in normal mode
-    --vim.opt_local.formatoptions:remove({ "r" }) -- after newline in insert mode
+    vim.opt_local.formatoptions:remove({ "r" }) -- after newline in insert mode
   end,
 })
+]]--

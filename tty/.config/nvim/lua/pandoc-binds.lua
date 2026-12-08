@@ -19,31 +19,31 @@ end
 vim.api.nvim_create_autocmd('FileType', {
     pattern = 'markdown',
     callback = function()
-    vim.keymap.set('n', '<leader>pr', function()
-        local file = vim.fn.expand('%:p')
-        if vim.bo.filetype == 'markdown' then
-            local out = vim.fn.fnamemodify(file, ':r') .. '.pdf'
-            local cmd = { 'pandoc', file, '-o', out, '--pdf-engine=xelatex' }
-            local tmpl = get_frontmatter_template(file)
-            if tmpl then
-                table.insert(cmd, '--template=' .. tmpl)
-            end
-            vim.fn.jobstart(cmd, {
-                on_exit = function(_, code)
-                    if code == 0 then
-                        if tmpl then
-                            vim.notify('PDF exported with template ' .. tmpl .. ': ' .. out)
+        vim.keymap.set('n', '<leader>pr', function()
+            local file = vim.fn.expand('%:p')
+            if vim.bo.filetype == 'markdown' then
+                local out = vim.fn.fnamemodify(file, ':r') .. '.pdf'
+                local cmd = { 'pandoc', file, '-o', out, '--pdf-engine=xelatex' }
+                local tmpl = get_frontmatter_template(file)
+                if tmpl then
+                    table.insert(cmd, '--template=' .. tmpl)
+                end
+                vim.fn.jobstart(cmd, {
+                    on_exit = function(_, code)
+                        if code == 0 then
+                            if tmpl then
+                                vim.notify('PDF exported with template ' .. tmpl .. ': ' .. out)
+                            else
+                                vim.notify('PDF exported: ' .. out)
+                            end
                         else
-                            vim.notify('PDF exported: ' .. out)
+                            vim.notify('pandoc failed (exit ' .. code .. ')', vim.log.levels.ERROR)
                         end
-                    else
-                        vim.notify('pandoc failed (exit ' .. code .. ')', vim.log.levels.ERROR)
-                    end
-                end,
-            })
-        else
-            vim.notify('Not a markdown file', vim.log.levels.WARN)
-        end
-        end, { buffer = true, desc = 'Export markdown to PDF via pandoc' })
-    end,
+                    end,
+                })
+            else
+                vim.notify('Not a markdown file', vim.log.levels.WARN)
+            end
+            end, { buffer = true, desc = 'Export markdown to PDF via pandoc' })
+        end,
 })

@@ -45,4 +45,4 @@ vim.lsp.config("rust_analyzer", {
 
 -- lua_ls: project settings come from .luarc.json in this config dir.
 
-vim.lsp.enable({ "lua_ls", "ty", "clangd", "rust_analyzer" })
+vim.lsp.enable({ "lua_ls", "ty", "clangd", "rust_analyzer", "texlab" })

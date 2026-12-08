@@ -32,6 +32,9 @@ vim.pack.add({
   -- Syntax
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 
+  -- LaTeX (compile, viewer sync, text objects; texlab handles LSP)
+  gh("lervag/vimtex"),
+
   -- Fuzzy finder
   gh("nvim-lua/plenary.nvim"),
   gh("nvim-telescope/telescope.nvim"),
@@ -51,6 +54,7 @@ vim.pack.add({
 require("plugins.mason")      -- before lsp: puts mason's bin/ on PATH
 require("plugins.blink")
 require("plugins.treesitter")
+require("plugins.vimtex")
 require("plugins.telescope")
 require("plugins.nvim-tree")
 require("plugins.yazi")

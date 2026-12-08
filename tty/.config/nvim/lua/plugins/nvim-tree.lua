@@ -85,6 +85,13 @@ require("nvim-tree").setup({
         end
     end, "Collapse Folder")
   end,
+    actions = {
+        open_file = {
+            window_picker ={
+                enable = false,
+            }
+        }
+    }
 })
 
 -- '-' from a normal buffer: open the tree if needed, jump to it, and reveal

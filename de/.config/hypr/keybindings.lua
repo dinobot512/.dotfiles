@@ -61,6 +61,10 @@ for i = 1, 10 do
     hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false}))
 end
 
+-- Jump back and forth between the last two workspaces (like vim's Ctrl-^)
+hl.bind(mainMod .. " + O", hl.dsp.focus({ workspace = "previous" }))
+hl.bind(mainMod .. " + I", hl.dsp.focus({ workspace = "previous" }))
+
 -- Special workspace (scratchpad)
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special("★"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:★" }))

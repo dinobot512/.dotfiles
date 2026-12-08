@@ -11,6 +11,8 @@ require("nvim-treesitter").install({
 
 vim.api.nvim_create_autocmd("FileType", {
   callback = function(ev)
+    -- vimtex does its own highlighting (and needs it for math detection)
+    if ev.match == "tex" or ev.match == "bib" then return end
     -- Fails quietly when no parser exists for this filetype
     pcall(vim.treesitter.start, ev.buf)
   end,
