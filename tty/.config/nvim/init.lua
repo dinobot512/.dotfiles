@@ -4,6 +4,7 @@
 -- Core 
 require("options")
 require("keybinds")
+require("terminal")
 require("pandoc-binds")
 
 -- Plugins
